@@ -13,7 +13,6 @@ public readonly record struct Move(int From, int To, int Die)
         $"{(From == Bar ? "бар" : From + 1)} → {(To == Off ? "дом" : To + 1)}  ({Die})";
 }
 
-// Пункты 1..24 на экране хранятся как 0..23. Знак определяет владельца.
 public sealed record Position
 {
     public Variant Variant { get; init; }
@@ -50,7 +49,6 @@ public sealed record Position
         return p;
     }
 
-    // Пройденное расстояние 0..23 от начала пути своей стороны.
     public int Progress(int index, Side side) => side == Side.White ? 23 - index
         : Variant == Variant.Short ? index : (35 - index) % 24;
 

@@ -114,7 +114,6 @@ internal sealed class Board(Game game, int? selected, Action<int> tap, Lift? lif
         DrawTrays(dc, p);
     }
 
-    // Два лотка за правой кромкой доски. Для каждой шашки есть отдельный паз.
     private void DrawTrays(DrawingContext dc, Position p)
     {
         double width = Tray * .89;

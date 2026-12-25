@@ -80,7 +80,7 @@ public sealed class Pane
             {
                 entries.Add(new(f.FullName, f.Name, folder, f is FileInfo file ? file.Length : 0, f.LastWriteTime, type));
             }
-            catch (FileNotFoundException) { } // Файл удалён другой программой во время чтения.
+            catch (FileNotFoundException) { }
         }
         entries.Sort((x, y) =>
         {
@@ -139,30 +139,30 @@ public sealed class Workspace
         if (!Favorites.Remove(path)) Favorites.Add(path);
     }
 
-    public static Workspace Demo(string root)
-    {
-        var state = new Workspace();
-        var left = Path.GetFullPath(Path.Combine(root, "Документы"));
-        var right = Path.GetFullPath(Path.Combine(root, "Копии"));
-        var notes = Path.Combine(left, "Заметки");
-        foreach (var directory in new[] { notes, right, Path.Combine(left, "Проекты"), Path.Combine(right, "Архив") })
-            Directory.CreateDirectory(directory);
-        void Sample(string dir, string file, string value)
-        {
-            string path = Path.Combine(dir, file);
-            if (!File.Exists(path) && !Directory.Exists(path)) Files.CreateText(path, value);
-        }
-        Sample(left, "План.txt", "Подготовить материалы\nПроверить копии\nПоказать проект\n");
-        Sample(left, "Бюджет.csv", "Раздел,Сумма\nКниги,1200\nБилеты,940\n");
-        Sample(left, "Данные.json", "{ \"version\": 1, \"ready\": true }");
-        Sample(left, ".скрытый.txt", "Этот файл виден при включённом показе скрытых файлов.");
-        Sample(notes, "Идеи.md", "# Идеи\n\n- Фильтры\n- Горячие клавиши\n");
-        Sample(right, "Пример.txt", "Сюда можно копировать файлы.");
-        state.Here.DirectoryPath = left;
-        state.Other.DirectoryPath = right;
-        state.Favorites = [left, right, notes, Path.Combine(left, "План.txt")];
-        return state;
-    }
+    // public static Workspace Demo(string root)
+    // {
+    //     var state = new Workspace();
+    //     var left = Path.GetFullPath(Path.Combine(root, "Документы"));
+    //     var right = Path.GetFullPath(Path.Combine(root, "Копии"));
+    //     var notes = Path.Combine(left, "Заметки");
+    //     foreach (var directory in new[] { notes, right, Path.Combine(left, "Проекты"), Path.Combine(right, "Архив") })
+    //         Directory.CreateDirectory(directory);
+    //     void Sample(string dir, string file, string value)
+    //     {
+    //         string path = Path.Combine(dir, file);
+    //         if (!File.Exists(path) && !Directory.Exists(path)) Files.CreateText(path, value);
+    //     }
+    //     Sample(left, "План.txt", "Подготовить материалы\nПроверить копии\nПоказать проект\n");
+    //     Sample(left, "Бюджет.csv", "Раздел,Сумма\nКниги,1200\nБилеты,940\n");
+    //     Sample(left, "Данные.json", "{ \"version\": 1, \"ready\": true }");
+    //     Sample(left, ".скрытый.txt", "Этот файл виден при включённом показе скрытых файлов.");
+    //     Sample(notes, "Идеи.md", "# Идеи\n\n- Фильтры\n- Горячие клавиши\n");
+    //     Sample(right, "Пример.txt", "Сюда можно копировать файлы.");
+    //     state.Here.DirectoryPath = left;
+    //     state.Other.DirectoryPath = right;
+    //     state.Favorites = [left, right, notes, Path.Combine(left, "План.txt")];
+    //     return state;
+    // }
 
     public void Save(string path)
     {
@@ -192,7 +192,6 @@ public sealed class Workspace
 
     public static Workspace Open() => OpenDefault(DefaultFile, out _);
 
-    // Старый интерфейс после ошибки записывал все изменения в session.json.recovery.
     public static Workspace OpenDefault(string path, out string notice)
     {
         notice = "";

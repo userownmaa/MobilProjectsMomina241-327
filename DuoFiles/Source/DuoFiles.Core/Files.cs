@@ -109,7 +109,6 @@ public sealed class Files : IFileOperations
         bool folder = IsFolder(source);
         var comparison = OperatingSystem.IsWindows() || OperatingSystem.IsAndroid()
             ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-        // Не допускаем копирование дерева в себя, в том числе через ссылку в пути назначения.
         for (var dir = new DirectoryInfo(destinationDirectory); dir != null; dir = dir.Parent)
         {
             if (dir.Exists && dir.Attributes.HasFlag(FileAttributes.ReparsePoint))

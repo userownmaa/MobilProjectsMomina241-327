@@ -5,8 +5,7 @@ public interface IRules
     IReadOnlyList<Move> LegalMoves(Position position);
 }
 
-// Сначала строим все варианты одного шага, затем отбрасываем те, где
-// продолжение заведомо использует меньше костей, чем возможно.
+
 public abstract class Rules : IRules
 {
     public static Rules For(Variant variant) => variant == Variant.Short ? Short : Long;

@@ -297,7 +297,6 @@ public sealed partial class MainView : Screen
     private void DisplaySize(string path, string value)
     {
         sizes[path] = value;
-        // Виртуализированные строки создаются заново при прокрутке и читают sizes.
         foreach (var list in lists)
             foreach (var label in list.GetVisualDescendants().OfType<TextBlock>())
                 if (label.Tag is Entry e && e.FullPath == path) label.Text = value;

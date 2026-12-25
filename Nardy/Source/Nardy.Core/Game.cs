@@ -1,8 +1,6 @@
-using System.Text.Json;
-
 namespace Nardy.Core;
 
-public sealed class Game
+public sealed partial class Game
 {
     private Position start;
     private readonly List<Move> moves = [];
@@ -47,7 +45,7 @@ public sealed class Game
     public Game(Position position)
     {
         position.Validate();
-        start = Current = position;
+        initial = start = Current = position;
         Refresh();
     }
 
@@ -96,6 +94,9 @@ public sealed class Game
 
     private void NextPlayer(bool roll, bool expired)
     {
+        // До сброса костей и списка шагов сохраняем весь ход в журнале.
+        completed.Add(RecordTurn(expired ? TurnResult.Timeout :
+            moves.Count == 0 ? TurnResult.Blocked : TurnResult.Played));
         LastTurnExpired = expired;
         RemainingMs = TurnSeconds * 1000;
         moves.Clear();
@@ -109,33 +110,6 @@ public sealed class Game
         };
         if (roll) Roll();
         else Refresh();
-    }
-
-    // Записываем начало хода и шаги, чтобы отмена работала и после перезапуска.
-    private sealed record SaveData(int Version, Position Start, Move[] Steps, bool Dark, int TurnSeconds = 0, int RemainingMs = 0);
-    public void Save(string path, bool dark)
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
-        string temporary = path + ".tmp";
-        File.WriteAllText(temporary, JsonSerializer.Serialize(new SaveData(1, start, [.. moves], dark, TurnSeconds, RemainingMs),
-            new JsonSerializerOptions { WriteIndented = true }));
-        File.Move(temporary, path, true);
-    }
-
-    public static Game Load(string path, out bool dark)
-    {
-        var data = JsonSerializer.Deserialize<SaveData>(File.ReadAllText(path));
-        if (data is not { Version: 1, Start: not null, Steps.Length: <= 4 })
-            throw new InvalidDataException("Сохранение не поддерживается.");
-        var game = new Game(data.Start);
-        foreach (var m in data.Steps) game.Play(m);
-        if (data.TurnSeconds is < 0 or > MaxSeconds || data.RemainingMs < 0 ||
-            data.RemainingMs > data.TurnSeconds * 1000)
-            throw new InvalidDataException("Некорректное время хода.");
-        game.TurnSeconds = data.TurnSeconds;
-        game.RemainingMs = data.RemainingMs;
-        dark = data.Dark;
-        return game;
     }
 }
 

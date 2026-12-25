@@ -8,10 +8,10 @@ using Nardy.Core;
 
 namespace Nardy.App;
 
-public sealed class MainView : Screen
+public sealed partial class MainView : Screen
 {
     private static readonly string Folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Nardy");
-    private readonly string Auto, Snapshot;
+    private readonly string Auto, Snapshot, HistoryDirectory;
     private readonly Robot robot = new();
     private Game game = null!;
     private int? chosen;
@@ -35,6 +35,7 @@ public sealed class MainView : Screen
     public MainView(string[] args, string? storage = null)
     {
         Auto = Path.Combine(storage ?? Folder, "current.json");
+        HistoryDirectory = Path.Combine(storage ?? Folder, "History");
         Snapshot = Path.Combine(storage ?? Folder, "saved.json");
         bool fresh = args.Any(a => a is "--new" or "--short" or "--long" or "--local" or "--bot");
         var rules = args.Contains("--long") ? Variant.Long : Variant.Short;
@@ -43,7 +44,7 @@ public sealed class MainView : Screen
         {
             string path = args.Contains("--load") ? Snapshot : Auto;
             Attach((!fresh && File.Exists(path)) || args.Contains("--load")
-                ? Game.Load(path, out dark) : new Game(Position.Initial(rules, opponent)));
+                ? Game.Load(path, out dark, asCopy: args.Contains("--load")) : new Game(Position.Initial(rules, opponent)));
         }
         catch (Exception ex)
         {
@@ -99,7 +100,7 @@ public sealed class MainView : Screen
 
     private void Store()
     {
-        try { game.Save(Auto, Dark); }
+        try { game.AutoSave(Auto, HistoryDirectory, Dark); }
         catch (Exception ex) { warning = "Не удалось сохранить. " + ex.Message; }
     }
 
@@ -146,7 +147,6 @@ public sealed class MainView : Screen
         waiting += elapsed;
         if (game.CanEnd)
         {
-            // Оставляем на мгновение видимым бросок без допустимых шагов.
             if (waiting >= 750) game.Advance();
             return;
         }
@@ -230,7 +230,9 @@ public sealed class MainView : Screen
         string info = $"Ход {P.TurnNumber} · {SideName(P.Turn)}" +
             (game.LastTurnExpired ? "   ·   Время соперника истекло" :
                 game.Moves.Count > 0 ? "    " + string.Join("   ", game.Moves) : "");
-        var status = Stack(3, Label(warning ?? hint, Narrow ? 15 : 17, bold: true, wrap: true), Label(info, 12, Muted));
+        var instruction = Label(warning ?? hint, Narrow ? 15 : 17, bold: true, wrap: true);
+        instruction.Height = flat || Bounds.Width < 360 ? 40 : Narrow ? 22 : 25;
+        var status = Stack(3, instruction, Label(info, 12, Muted));
         board = new Board(game, chosen, PointTapped, lift);
         clock = null;
         Grid layout;
@@ -276,9 +278,10 @@ public sealed class MainView : Screen
         var row = compact
             ? Row("Auto,*,Auto", chip, Pad(Stack(1, playerName, details), 7), timer)
             : Row("Auto,*,Auto,Auto", chip, Pad(playerName, 7), timer, details);
-        var panel = Box(row, 10);
-        panel.BorderThickness = new Thickness(2);
-        panel.BorderBrush = active ? Paint("#299D8A") : Brushes.Transparent;
+        var fill = active ? Paint(Dark ? "#16564F" : "#B5EDDA") : Card;
+        var panel = Box(row, 10, fill);
+        panel.Height = compact ? 58 : 50;
+        panel.Name = side == Side.White ? "WhitePlayer" : "BlackPlayer";
         return panel;
     }
 
@@ -307,6 +310,8 @@ public sealed class MainView : Screen
             }, true), 0, 6));
             list.Children.Add(Label($"{Mode(P.Variant)} · {(P.Opponent == Opponent.Local ? "Вдвоём" : "С роботом")} · ход {P.TurnNumber}", 13, Muted));
         }
+        if (Directory.Exists(HistoryDirectory))
+            list.Children.Add(Btn("История партий", () => OpenHistory()));
         Dialog("Нарды", list, 440, playing);
     }
 
@@ -378,6 +383,7 @@ public sealed class MainView : Screen
     private void Menu() => Dialog("Меню", Stack(8,
         Btn("Новая партия", ChooseGame),
         Btn("Таймер хода", () => Settings()),
+        Btn("История партий", () => OpenHistory()),
         Btn("Сохранить партию", SaveSlot),
         Btn("Загрузить партию", Restore),
         Btn(Dark ? "Светлая тема" : "Тёмная тема", () => { dark = !dark; CloseDialog(); Store(); Draw(); }),
@@ -395,7 +401,7 @@ public sealed class MainView : Screen
         if (!File.Exists(Snapshot)) { Notice("Загрузка", "Сначала сохраните партию через меню."); return; }
         Confirm("Заменить текущую партию сохранённой?", "Загрузить", () =>
         {
-            Attach(Game.Load(Snapshot, out dark));
+            Attach(Game.Load(Snapshot, out dark, asCopy: true));
             warning = null;
             Begin();
         });
@@ -403,6 +409,8 @@ public sealed class MainView : Screen
 
     private void Help() => Notice("Правила и управление", """
         Цель — первым снять все 15 шашек. Кости выпадают автоматически в начале хода. Когда шагов больше нет, ход переходит сопернику. Выберите шашку и нажмите на зелёный пункт. Каждая кость задаёт один шаг, дубль даёт четыре. Нужно использовать максимум костей. Если можно сыграть только одну, берётся старшая.
+
+        В «Истории партий» доступны броски и шаги обеих сторон. Для каждой игры автоматически создаётся свой JSON. Откройте запись и нажмите «Сохранить JSON», чтобы выбрать папку для копии.
 
         Таймер в меню ограничивает весь ход. По окончании времени ход переходит сопернику. Меню и сворачивание игры приостанавливают отсчёт.
 

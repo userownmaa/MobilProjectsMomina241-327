@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Nardy.Core/Nardy.Core.csproj" />
+  <Project Path="Nardy.App/Nardy.App.csproj" />
+  <Project Path="Nardy.Desktop/Nardy.Desktop.csproj" />
+  <Project Path="Nardy.Android/Nardy.Android.csproj" />
+  <Project Path="Nardy.Tests/Nardy.Tests.csproj" />
+  <Project Path="Nardy.UiTests/Nardy.UiTests.csproj" />
+</Solution>
