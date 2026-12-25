@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="DuoFiles.Core/DuoFiles.Core.csproj" />
+  <Project Path="DuoFiles.App/DuoFiles.App.csproj" />
+  <Project Path="DuoFiles.Desktop/DuoFiles.Desktop.csproj" />
+  <Project Path="DuoFiles.Android/DuoFiles.Android.csproj" />
+  <Project Path="DuoFiles.Tests/DuoFiles.Tests.csproj" />
+  <Project Path="DuoFiles.Cli/DuoFiles.Cli.csproj" />
+  <Project Path="DuoFiles.UiTests/DuoFiles.UiTests.csproj" />
+</Solution>

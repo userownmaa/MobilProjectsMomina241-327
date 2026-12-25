@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Запустить Nardy",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Сборка ПК",
+      "program": "${workspaceFolder}/Nardy.Desktop/bin/Debug/net10.0/Nardy.Desktop.dll",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole"
+    }
+  ]
+}

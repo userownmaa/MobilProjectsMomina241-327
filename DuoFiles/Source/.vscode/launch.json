@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Запустить DuoFiles",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Сборка ПК",
+      "program": "${workspaceFolder}/DuoFiles.Desktop/bin/Debug/net10.0/DuoFiles.Desktop.dll",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole"
+    }
+  ]
+}
