@@ -5,7 +5,7 @@ using Avalonia.Platform.Storage;
 using Nardy.Core;
 
 namespace Nardy.App;
-
+ 
 public sealed partial class MainView
 {
     private static string GameTitle(Game entry) => Mode(entry.Current.Variant) +

@@ -1,8 +1,0 @@
-<Project>
-  <PropertyGroup>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <LangVersion>14.0</LangVersion>
-    <AvaloniaVersion>12.2.2</AvaloniaVersion>
-  </PropertyGroup>
-</Project>

@@ -1,0 +1,53 @@
+% !TeX program = pdflatex
+% Сначала соберите task.tex. Готовый task.pdf входит в архив.
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage{mospolytech_coursework}
+\usepackage{xurl,ragged2e,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,babel}
+\input{data}
+\hypersetup{pdftitle={Разработка мобильного приложения «Нарды»},pdfauthor={\student},
+ pdfsubject={\subject},bookmarksnumbered=true,linktoc=all}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.25cm}
+\newcommand{\code}[1]{{\fontencoding{T1}\fontfamily{lmtt}\fontsize{12.2}{14}\selectfont #1}}
+\newcommand{\heading}[1]{\phantomsection\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\chaptertitle}[1]{\stepcounter{section}\heading{Глава \thesection. #1}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\tablefont}{\small\singlespacing\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{5pt}}
+\newcommand{\phones}[4]{%
+\begin{figure}[H]
+\centering
+\includegraphics[width=.35\linewidth]{#1}\hspace{9mm}\includegraphics[width=.35\linewidth]{#2}
+\caption{#3}\label{fig:#4}
+\end{figure}}
+\newcommand{\diagram}[3]{\begin{figure}[H]\centering
+\input{figures/#1}\caption{#2}\label{fig:#3}\end{figure}}
+\definecolor{ink}{HTML}{183F3A}
+\definecolor{low}{HTML}{E8F2ED}
+\definecolor{warm}{HTML}{FAF0D8}
+\tikzset{flow/.style={-{Stealth[length=2.2mm]},draw=ink,line width=.7pt},
+ cell/.style={draw=ink,rounded corners=2pt,fill=low,align=center,inner sep=5pt},
+ every picture/.style={font=\small,text=black,line width=.6pt}}
+\lstset{language=[Sharp]C,basicstyle=\fontencoding{T1}\fontfamily{lmtt}\fontsize{11.3}{13.5}\selectfont,
+ numbers=left,keywordstyle=\color{ink}\bfseries,extendedchars=true,columns=fullflexible,
+ breaklines=true,showstringspaces=false,keepspaces=true,captionpos=t}
+\addto\captionsrussian{\renewcommand{\lstlistingname}{Листинг}%
+\renewcommand{\refname}{Список литературы}}
+\begin{document}
+\include{title}
+\includepdf[pages=-]{task.pdf}
+\tableofcontents
+\include{intro}
+\include{chapter1}
+\include{chapter2}
+\include{chapter3}
+\include{conclusion}
+\phantomsection
+\addcontentsline{toc}{section}{Список литературы}
+\bibliographystyle{ugost2003}
+\bibliography{refs}
+\end{document}

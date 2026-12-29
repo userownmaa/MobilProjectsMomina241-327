@@ -6,7 +6,7 @@ using Avalonia.Media;
 using Avalonia.Styling;
 
 namespace Nardy.App;
-
+ 
 public abstract class Screen : UserControl
 {
     protected static IBrush Paint(string hex) => Brush.Parse(hex);

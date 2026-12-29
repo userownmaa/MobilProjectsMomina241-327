@@ -26,7 +26,6 @@ public sealed partial class Game
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
-    // Время передаёт интерфейс. Во время паузы и диалогов отсчёта нет.
     public void Elapse(long milliseconds)
     {
         if (milliseconds < 0) throw new ArgumentOutOfRangeException(nameof(milliseconds));
@@ -35,7 +34,6 @@ public sealed partial class Game
         else NextPlayer(true, true);
     }
 
-    // Один вызов на один заблокированный бросок, без рекурсии при череде пропусков.
     public void Advance()
     {
         if (CanRoll) Roll();
@@ -94,7 +92,6 @@ public sealed partial class Game
 
     private void NextPlayer(bool roll, bool expired)
     {
-        // До сброса костей и списка шагов сохраняем весь ход в журнале.
         completed.Add(RecordTurn(expired ? TurnResult.Timeout :
             moves.Count == 0 ? TurnResult.Blocked : TurnResult.Played));
         LastTurnExpired = expired;
@@ -124,7 +121,6 @@ public sealed class Robot : IPlayer
         ? game.Choices.MaxBy(move => Evaluate(game.Current, move))
         : throw new InvalidOperationException("Нет доступных шагов.");
 
-    // Оценка учитывает выбивание, защищённые пункты и дистанцию до дома.
     private static double Evaluate(Position p, Move m)
     {
         Position next = Rules.After(p, m);

@@ -26,7 +26,7 @@ public sealed partial class Game
     private sealed record Journal(int Version, Guid GameId, DateTimeOffset StartedUtc,
         Position Initial, TurnRecord[] Turns, Side? Winner, bool Dark, int TurnSeconds, int RemainingMs);
 
-    private sealed record LegacySave(Position Start, Move[] Steps, bool Dark, int TurnSeconds = 0, int RemainingMs = 0);
+    // private sealed record LegacySave(Position Start, Move[] Steps, bool Dark, int TurnSeconds = 0, int RemainingMs = 0);
 
     private static readonly JsonSerializerOptions Json = new()
     {

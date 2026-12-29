@@ -1,0 +1,138 @@
+\documentclass[14pt, a4paper]{extarticle}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english, russian]{babel}
+\usepackage{tempora}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{calc}
+\usepackage[left=30mm, right=15mm, top=20mm, bottom=20mm, footskip=12mm]{geometry}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1 - 2\tabcolsep - 2\arrayrulewidth}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1 - 2\tabcolsep - 2\arrayrulewidth}}
+
+
+\input{data}
+\newcommand{\partrow}[1]{\multicolumn{4}{|P{\textwidth}|}{\textbf{Раздел #1}} \\* \hline}
+\newcommand{\job}[4]{Задача #1. #2 & #3 & #4 & \\ \hline}
+\begin{document}
+
+\pagestyle{empty}
+
+% ------------------------- Заголовок документа -------------------------
+
+\begin{center}
+    {\small МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ}
+
+    \resizebox{\textwidth}{!}{\fontsize{8pt}{10pt}\selectfont ФЕДЕРАЛЬНОЕ
+        ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ}
+
+    {\small \textbf{«МОСКОВСКИЙ ПОЛИТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ»}} \\
+    {\small \textbf{(МОСКОВСКИЙ ПОЛИТЕХ)}}
+\end{center}
+
+\begin{tabularx}{\textwidth}{@{} p{0.53\textwidth} p{0.43\textwidth} @{}}
+     &
+    \raggedright
+    УТВЕРЖДАЮ                          \\
+    заведующая кафедрой                \\
+    «Инфокогнитивные технологии»       \\[0.3cm]
+
+    \rule{3cm}{0.4pt} / Е.~А.~Пухова / \\[0.1cm]
+
+    «\rule{0.8cm}{0.4pt}» \rule{3cm}{0.4pt} 2026~г.
+\end{tabularx}
+
+% -------------------------- Общая информация --------------------------
+
+\begin{center}
+
+    { \large \textbf{ЗАДАНИЕ}}
+
+    \textbf{на выполнение курсовой работы (проекта)}
+
+    \studentdat{},
+
+\end{center}
+
+обучающейся группы \group{},
+
+направления подготовки 09.03.01 «Информатика и вычислительная техника»
+
+по дисциплине «\subject»
+
+на тему «\textbf{\theme}»
+
+1. Исходные данные к работе (проекту): правила коротких и длинных нард, требования к проекту, документация .NET и Avalonia UI.
+
+2. Содержание задания по курсовой работе (проекту) -- перечень вопросов,
+подлежащих разработке:
+
+% ------------------------------- Задачи -------------------------------
+
+{
+\renewcommand{\arraystretch}{1.10}
+\small
+\begin{longtable}{|P{0.52\textwidth}|C{0.12\textwidth}|C{0.17\textwidth}|C{0.19\textwidth}|}
+
+    \hline
+    \textbf{Разрабатываемый вопрос}                                                                  & \textbf{Объём, \%} & \textbf{Срок} & \textbf{Примечание} \\
+    \hline
+    \endhead
+
+\partrow{1. Анализ предметной области}
+\job{1.1}{Изучение правил нард и обзор игровых приложений}{5}{15.09.2026}
+\job{1.2}{Сравнение инструментов разработки для Android и Windows}{5}{23.09.2026}
+\job{1.3}{Формулировка цели и задач проекта}{5}{30.09.2026}
+\partrow{2. Проектирование мобильного приложения}
+\job{2.1}{Анализ целевой аудитории}{5}{06.10.2026}
+\job{2.2}{Описание сценариев использования и требований к приложению}{7}{13.10.2026}
+\job{2.3}{Проектирование модели партии, хода и шага}{7}{21.10.2026}
+\job{2.4}{Макеты игровых экранов}{6}{28.10.2026}
+\noalign{\penalty-10000}
+\partrow{3. Разработка мобильного приложения}
+\job{3.1}{Реализация библиотеки правил коротких и длинных нард}{10}{10.11.2026}
+\job{3.2}{Разработка игрового поля и сенсорного управления}{10}{20.11.2026}
+\job{3.3}{Реализация игры с роботом и режима для двух игроков}{8}{30.11.2026}
+\job{3.4}{Автоматизация броска костей и смены игрока, настройка таймера}{7}{07.12.2026}
+\job{3.5}{Сохранение, загрузка и экспорт истории партий в JSON}{7}{15.12.2026}
+\job{3.6}{Проверка правил и интерфейса, устранение смещения доски}{5}{21.12.2026}
+\partrow{4. Оформление итогов работы}
+\job{4.1}{Подготовка сборок для Android и Windows}{5}{24.12.2026}
+\job{4.2}{Подготовка репозитория и инструкции по запуску}{4}{26.12.2026}
+\job{4.3}{Оформление пояснительной записки}{4}{29.12.2026}
+\textbf{Итого} & \textbf{100} & & \\ \hline
+
+\end{longtable}
+}
+
+Руководитель курсовой работы (проекта)\\
+преподаватель дисциплины «\subject»
+
+\begin{tabularx}{\textwidth}{@{} X c r @{}}
+«\rule{0.8cm}{0.4pt}» \quad \rule{2cm}{0.4pt} \quad 2026~г. &
+\rule{3.5cm}{0.4pt} & \quad Д.~Б.~Васильев \\
+ & \footnotesize (подпись) &
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\textwidth}{@{} X r @{}}
+Дата выдачи задания & \issued \\[9pt]
+Дата сдачи выполненной работы & \due
+\end{tabularx}
+
+\medskip
+Задание приняла к исполнению
+
+\begin{tabularx}{\textwidth}{@{} X c r @{}}
+\issued & \rule{3.5cm}{0.4pt} & \quad А.~А.~Момина \\
+& \footnotesize (подпись) &
+\end{tabularx}
+\end{document}

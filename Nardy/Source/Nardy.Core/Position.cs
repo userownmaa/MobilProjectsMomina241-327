@@ -26,9 +26,9 @@ public sealed record Position
     public int TurnNumber { get; init; } = 1;
     public int FromHead { get; init; }
 
-    [JsonIgnore] public int Sign => Turn == Side.White ? 1 : -1;
-    [JsonIgnore] public Side? Winner => Off[0] == 15 ? Side.White : Off[1] == 15 ? Side.Black : null;
-    [JsonIgnore] public bool RobotTurn => Turn == Side.Black && Opponent == Opponent.Bot && Winner == null;
+    public int Sign => Turn == Side.White ? 1 : -1;
+    public Side? Winner => Off[0] == 15 ? Side.White : Off[1] == 15 ? Side.Black : null;
+    public bool RobotTurn => Turn == Side.Black && Opponent == Opponent.Bot && Winner == null;
 
     public static Position Initial(Variant variant, Opponent opponent)
     {

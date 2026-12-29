@@ -100,7 +100,6 @@ public sealed class LongRules : Rules
     {
         if (p.Board[move.To] * p.Sign < 0) return false;
         if (p.Board[move.To] != 0 || p.Off[1 - (int)p.Turn] > 0) return true;
-        // Проверяем все шестёрки с новой шашкой вдоль пути соперника.
         var other = p.Turn == Side.White ? Side.Black : Side.White;
         int destination = p.Progress(move.To, other);
         int run = 0, lastWall = -1, front = -1;

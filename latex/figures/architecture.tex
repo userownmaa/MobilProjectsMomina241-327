@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=1cm,mod/.style={cell,minimum width=4.2cm,minimum height=1.6cm}]
+\node[mod] (android) at (2.35,7) {\textbf{Nardy.Android}\\MainActivity};
+\node[mod] (windows) at (7.5,7) {\textbf{Nardy.Desktop}\\Program};
+\node[mod,fill=warm] (ui) at (12.65,7) {\textbf{Nardy.UiTests}\\Проверки экрана};
+\node[mod,minimum width=9.35cm] (app) at (4.925,4) {\textbf{Nardy.App}\\Client, MainView, Screen, Board};
+\node[mod,minimum width=9.35cm] (core) at (4.925,1) {\textbf{Nardy.Core}\\Game, Position, Rules, Robot, TurnRecord};
+\node[mod,fill=warm] (logic) at (12.65,1) {\textbf{Nardy.Tests}\\Проверки правил};
+\foreach \name in {android,windows}{\draw[flow] (\name.south)--(\name.south|-app.north);}
+\draw[flow] (ui.south)|-(app.east);
+\draw[flow] (app.south)--(core.north);
+\draw[flow] (logic.west)--(core.east);
+\end{tikzpicture}

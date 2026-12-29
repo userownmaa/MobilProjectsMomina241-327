@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \x in {0,7.8}{
+\begin{scope}[shift={(\x,0)}]
+\draw[ink,rounded corners=8pt] (0,0) rectangle (6.3,10.3);
+\draw[ink] (.38,9.1) rectangle (5.92,9.88);
+\node at (3.15,9.49){Нарды \hspace{12mm} Новая \quad Меню};
+\end{scope}}
+\begin{scope}[shift={(0,0)}]
+\draw[ink,fill=low,rounded corners=4pt] (.35,2.1) rectangle (5.95,8.35);
+\node[font=\small\bfseries] at (3.15,7.7) {Выбор соперника};
+\foreach \y/\t in {6.5/С роботом,5.25/Вдвоём,4/Таймер хода,2.85/Назад}{
+\draw[ink,fill=white] (.78,\y-.43) rectangle (5.52,\y+.43);
+\node at (3.15,\y){\t};}
+\node at (3.15,1.07) {До начала партии};
+\end{scope}
+\begin{scope}[shift={(7.8,0)}]
+\draw[ink] (.38,8.12) rectangle (5.92,8.88);
+\node at (3.15,8.5) {Чёрные \hspace{6mm} Счётчики};
+\draw[ink,fill=low] (.38,2.04) rectangle (5.92,2.8);
+\node at (3.15,2.42) {Белые \quad Время \quad Счётчики};
+\draw[ink] (.38,3.03) rectangle (5.15,7.9);
+\foreach \i in {0,...,11}{
+\pgfmathsetmacro{\xx}{.47+\i*.376+(\i>5?.16:0)}
+\draw[black!60,fill=black!6] (\xx,7.81)--++(.17,-1.62)--++(.17,1.62)--cycle;
+\draw[black!60,fill=black!6] (\xx,3.12)--++(.17,1.62)--++(.17,-1.62)--cycle;}
+\node at (2.76,5.46) {Кости};
+\draw[ink] (5.36,3.03) rectangle (5.92,7.9);
+\node[rotate=90] at (5.64,5.46) {Лотки};
+\node at (3.15,1.57) {Подсказка и номер хода};
+\draw[ink] (.38,.37) rectangle (5.92,1.12);
+\node at (3.15,.75) {Отменить \hspace{10mm} Таймер};
+\end{scope}
+\end{tikzpicture}

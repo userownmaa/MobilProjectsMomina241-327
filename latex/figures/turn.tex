@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+box/.style={cell,minimum width=4cm,minimum height=1.03cm},
+lbl/.style={font=\footnotesize,fill=white,inner sep=1.5pt}]
+\node[box] (a) at (7.5,10) {Бросить кости};
+\node[box,fill=warm] (b) at (7.5,8) {Есть допустимый шаг?};
+\node[box,fill=warm] (c) at (7.5,6) {Время истекло?};
+\node[box] (d) at (7.5,4) {Применить шаг};
+\node[box,fill=warm] (e) at (7.5,2) {Снято 15 шашек?};
+\node[box] (win) at (7.5,0) {Записать победу};
+\node[box] (next) at (2.1,8) {Записать ход\\и сменить игрока};
+\node[box] (more) at (12.8,4) {Пересчитать\\доступные шаги};
+\draw[flow] (a)--(b);
+\draw[flow] (b)--node[lbl,right]{Да}(c);
+\draw[flow] (b)--node[lbl,above]{Нет}(next);
+\draw[flow] (next)|-(a);
+\draw[flow] (c)-|node[lbl,pos=.25]{Да}(next);
+\draw[flow] (c)--node[lbl,right]{Нет}(d);
+\draw[flow] (d)--(e);
+\draw[flow] (e)--node[lbl,right]{Да}(win);
+\draw[flow] (e)-|node[lbl,pos=.27]{Нет}(more);
+\draw[flow] (more)|-(b);
+\end{tikzpicture}
